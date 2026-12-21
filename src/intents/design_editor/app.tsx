@@ -33,93 +33,49 @@ import {
 const SPANISH_PREVIEW_MESSAGES: Record<string, string> =
   process.env.NODE_ENV === "development"
     ? {
-        "Could not retrieve the Canva asset.":
-          "No se pudo consultar el recurso de Canva.",
-        "Could not read the SVG.": "No se pudo leer el SVG.",
-        "The file is not an SVG.": "No es un archivo SVG.",
-        "The SVG is invalid.": "El SVG no es válido.",
-        "Canva does not allow changing this page's background color directly.":
-          "Canva no permite modificar directamente el color de esta página.",
-        "This page does not support editing its native background.":
-          "Esta página no permite cambiar su fondo nativo.",
-        "Could not identify the spine section. No rectangles were changed.":
-          "No pude reconocer el bloque de lomos. Ningún rectángulo fue modificado.",
-        "This page does not match a cover with a spine.":
-          "Esta página no corresponde a una portada con lomo.",
-        "The matching spine page does not exist.":
-          "No existe la página del lomo correspondiente.",
-        "The spine page is locked or cannot be edited.":
-          "La página de lomos está bloqueada o no es editable.",
-        "Could not reliably identify the columns on this spine page.":
-          "No reconozco con seguridad las columnas de esta página de lomos.",
-        "The spine rectangle is locked or its color cannot be changed.":
-          "El rectángulo del lomo está bloqueado o no permite cambiar color.",
-        "The rectangle was updated, but its spine text could not be reliably identified.":
-          "Rectángulo actualizado, pero no pude identificar con seguridad el texto de ese lomo.",
-        "The rectangle was updated, but the spine text is empty.":
-          "Rectángulo actualizado, pero el texto del lomo está vacío.",
-        "The rectangle was updated, but Canva could not recolor its text: {v0}":
-          "Rectángulo actualizado; Canva no permitió recolorear el texto: {v0}",
-        "No palette definitions available.": "No hay paletas disponibles.",
-        "identifying the cover pair": "identificar portada y contraportada",
-        "Finding the current page and its matching cover...":
-          "Buscando la página abierta y su pareja...",
-        "This page is not supported.": "Esta página no es compatible.",
-        "Canva did not provide the page ID.":
-          "Canva no proporcionó el ID de la página.",
-        "Could not find the current page.":
-          "No se pudo ubicar la página abierta.",
-        "This page has no back cover on the next page.":
-          "Esta página no tiene contraportada consecutiva.",
-        "Could not identify the cover pair.":
-          "No se pudo identificar la pareja.",
-        "preparing decorations and the solid background":
-          "preparar figuritas y fondo plano",
-        "Preparing {v0} for pages {v1} and {v2}...":
-          "Preparando {v0} para páginas {v1} y {v2}...",
-        "opening the design for editing": "abrir sesión para editar",
-        "Applying {v0} to both pages...": "Aplicando {v0} a las dos páginas...",
-        "Page {v0} is not supported.": "Página {v0} incompatible.",
-        "Page {v0} is locked or not supported.":
-          "Página {v0} bloqueada o incompatible.",
-        "updating the background on page {v0}": "fondo de la página {v0}",
-        "Page {v0}: removed {v1} previous Lettra Colors PNG backgrounds.":
-          "Página {v0}: se retiraron {v1} fondos PNG anteriores de Lettra Colors.",
-        "Background on page {v0}: {v1}": "Fondo página {v0}: {v1}",
-        "updating the strip on page {v0}": "franja de la página {v0}",
-        "Page {v0}: no matching strip found.":
-          "Página {v0}: tira no encontrada.",
-        "Back cover text on page {v0}: {v1}": "Textos contraportada {v0}: {v1}",
-        "updating decorations on page {v0}": "figuritas de la página {v0}",
-        "Page {v0}: no SVG decorations found.":
-          "Página {v0}: figuritas SVG no detectadas.",
-        "updating the matching spine": "rectángulo del lomo correspondiente",
-        "Spine: {v0}": "Lomo: {v0}",
-        "saving changes": "guardar cambios con session.sync()",
-        "Saving changes. Decorations: {v0}. Strips: {v1}. Backgrounds: {v2}. Spines: {v3}. Spine text boxes: {v4}. Back cover text boxes: {v5}.":
-          "Preparado: {v0} figuritas, {v1} franjas, {v2} fondos, {v3} lomo, {v4} texto de lomo y {v5} textos. Guardando...",
-        "Updated pages {v0} and {v1}. Decorations: {v2}. Strips: {v3}. Backgrounds: {v4}. Spines: {v5}. Spine text boxes: {v6}. Back cover text boxes: {v7}.{v8}":
-          "¡Listo! 💗 Páginas {v0} y {v1}: {v2} figuritas, {v3} tiras, {v4} fondos, {v5} lomo, {v6} texto de lomo y {v7} textos de contraportada.{v8}",
-        "Canva temporarily limited requests. Wait a moment and try again.":
-          "Canva limitó temporalmente las consultas. Vuelve a intentarlo después de un momento.",
-        "Error while {v0}: {v1}": "Error durante '{v0}': {v1}",
-        "Enter at least one field: first names, last names, or grade.":
-          "Escribe por lo menos un dato: nombres, apellidos o grado.",
-        "Looking for matching text on all pages...":
-          "Buscando los textos en TODAS las páginas del diseño...",
-        "Checked {v0} of {v1} pages...": "Revisadas {v0} de {v1} páginas...",
-        "Checked {v0} pages and found no matching text boxes. Looked for NOMBRES, APELLIDOS, and GRADO (also 3° A). Previously replaced placeholders will no longer match.{v1}":
-          "Revisé {v0} páginas y no encontré esos cuadros de texto. Busqué NOMBRES, APELLIDOS y GRADO (también 3° A). Si ya fueron reemplazados antes, esos textos originales ya no están.{v1}",
-        "Student details applied. Text boxes updated: {v0}. Pages changed: {v1}. Pages checked: {v2} of {v3}. First names: {v4}. Last names: {v5}. Grades: {v6}.{v7}{v8}":
-          "¡Datos aplicados a todo el diseño! 💗 {v0} cuadros actualizados en {v1} páginas (revisadas {v2} de {v3}). {v4} nombres, {v5} apellidos y {v6} grados.{v7}{v8}",
-        "Could not personalize the design: {v0}": "Error al personalizar: {v0}",
+        "Applying {palette}…": "Aplicando {palette}…",
+        "Pages {firstPage} and {secondPage} now use {palette}.":
+          "Las páginas {firstPage} y {secondPage} ahora usan {palette}.",
+        "We couldn't change: {parts}. Check they're unlocked, then try again.":
+          "No pudimos cambiar: {parts}. Revisa que no estén bloqueados e inténtalo de nuevo.",
+        "We couldn't change pages {firstPage} and {secondPage}. Unlock them and try again.":
+          "No pudimos cambiar las páginas {firstPage} y {secondPage}. Desbloquéalas e inténtalo de nuevo.",
+        "The back cover is missing. Add it on the next page and try again.":
+          "Falta la contraportada. Agrégala en la página siguiente e inténtalo de nuevo.",
+        "We can't use this type of page. Open a Lettra cover and try again.":
+          "No podemos usar este tipo de página. Abre una portada de Lettra e inténtalo de nuevo.",
+        "Canva is busy. Wait a minute and try again.":
+          "Canva está ocupado. Espera un minuto e inténtalo de nuevo.",
+        "We couldn't apply the palette. Try again in a few moments.":
+          "No pudimos aplicar la paleta. Inténtalo de nuevo en unos momentos.",
+        "{pageCount, plural, one {We couldn't change this page: {pages}. Unlock it and try again.} other {We couldn't change these pages: {pages}. Unlock them and try again.}}":
+          "{pageCount, plural, one {No pudimos cambiar esta página: {pages}. Desbloquéala e inténtalo de nuevo.} other {No pudimos cambiar estas páginas: {pages}. Desbloquéalas e inténtalo de nuevo.}}",
+        background: "fondo",
+        "side strip": "franja lateral",
+        "back cover text": "texto de la contraportada",
+        illustrations: "ilustraciones",
+        spine: "lomo",
+        "spine text": "texto del lomo",
+        "Enter a first name, last name, or grade.":
+          "Escribe un nombre, apellido o grado.",
+        "Checking your pages…": "Revisando tus páginas…",
+        "Checked {checkedCount} of {totalCount, plural, one {# page} other {# pages}}…":
+          "Revisadas {checkedCount} de {totalCount, plural, one {# página} other {# páginas}}…",
+        "We updated the student details on {pageCount, plural, one {# page} other {# pages}}.":
+          "Actualizamos los datos en {pageCount, plural, one {# página} other {# páginas}}.",
+        "We couldn't find a place for: {fields}. Check that text in your template.":
+          "No encontramos dónde poner: {fields}. Revisa ese texto en tu plantilla.",
+        "We couldn't find NOMBRES, APELLIDOS, or GRADO. Use a template that still has those words.":
+          "No encontramos NOMBRES, APELLIDOS ni GRADO. Usa una plantilla que aún tenga esas palabras.",
+        "We couldn't apply the details. Try again in a few moments.":
+          "No pudimos aplicar los datos. Inténtalo de nuevo en unos momentos.",
         "Apply cover palette": "Aplicar paleta",
         "First names": "Nombres",
         "Last names": "Apellidos",
         Grade: "Grado completo",
         "Apply details to all pages": "Aplicar datos a todas las páginas",
-        "Leave any fields you do not want to change blank.":
-          "Deja en blanco lo que quieras conservar.",
+        "Only the fields you fill in will change.":
+          "Solo cambiarán los campos que llenes.",
         "Sky blue": "Celeste",
         Blue: "Azul",
         "Navy blue": "Azul marino",
@@ -141,10 +97,7 @@ const SPANISH_PREVIEW_MESSAGES: Record<string, string> =
         Silver: "Plateado",
         Lilac: "Lila",
         Brown: "Marrón",
-        "e.g. Grade 3, Class A": "Ej. 5 años o 3° A",
-        " Notices: {v0}": " Avisos: {v0}",
-        " No matches for: {v0}.": " Sin coincidencias para: {v0}.",
-        "Could not update the spine.": "No se pudo actualizar el lomo.",
+        "Grade 3, Class A": "5 años o 3° A",
         "Cover colors": "Colores de portada",
         "Open a Lettra cover or back cover.":
           "Abre una portada o contraportada de Lettra.",
@@ -160,6 +113,7 @@ type LettraIntl = {
     descriptor: MessageDescriptor,
     values?: Record<string, string | number | boolean>,
   ) => string;
+  formatList: (values: string[]) => string;
 };
 
 function useLettraIntl(): LettraIntl {
@@ -192,6 +146,11 @@ function useLettraIntl(): LettraIntl {
         }
         return canvaIntl.formatMessage(descriptor, values);
       },
+      formatList: (values: string[]) =>
+        (process.env.NODE_ENV === "development"
+          ? previewIntl
+          : canvaIntl
+        ).formatList(values, { type: "conjunction" }),
     }),
     [canvaIntl, previewIntl],
   );
@@ -206,14 +165,6 @@ class LocalizedError extends Error {
     );
     this.name = "LocalizedError";
   }
-}
-
-function describeError(error: unknown, intl: LettraIntl): string {
-  return error instanceof LocalizedError
-    ? intl.formatMessage(error.descriptor)
-    : error instanceof Error
-      ? error.message
-      : String(error);
 }
 
 type Palette = {
@@ -697,13 +648,7 @@ async function temporaryUrl(ref: string): Promise<string> {
       }
     }
 
-    throw new LocalizedError(
-      defineMessage({
-        defaultMessage: "Could not retrieve the Canva asset.",
-        description:
-          "Error while accessing or editing a Canva design or asset.",
-      }),
-    );
+    throw new Error("Could not retrieve the Canva asset.");
   })();
 
   urlCache.set(ref, { promise, expires: Date.now() + 120000 });
@@ -727,25 +672,11 @@ function svgDataUrl(svg: string): string {
 async function readSvg(ref: string): Promise<string> {
   const response = await fetch(await temporaryUrl(ref));
 
-  if (!response.ok)
-    throw new LocalizedError(
-      defineMessage({
-        defaultMessage: "Could not read the SVG.",
-        description:
-          "Error while accessing or editing a Canva design or asset.",
-      }),
-    );
+  if (!response.ok) throw new Error("Could not read the SVG.");
 
   const svg = await response.text();
 
-  if (!/<svg[\s>]/i.test(svg))
-    throw new LocalizedError(
-      defineMessage({
-        defaultMessage: "The file is not an SVG.",
-        description:
-          "Error while accessing or editing a Canva design or asset.",
-      }),
-    );
+  if (!/<svg[\s>]/i.test(svg)) throw new Error("The file is not an SVG.");
 
   return svg;
 }
@@ -959,14 +890,7 @@ function recolorSvg(original: string, hex: string): string {
 
   const match = svg.match(/<svg\b([^>]*)>/i);
 
-  if (!match)
-    throw new LocalizedError(
-      defineMessage({
-        defaultMessage: "The SVG is invalid.",
-        description:
-          "Error while accessing or editing a Canva design or asset.",
-      }),
-    );
+  if (!match) throw new Error("The SVG is invalid.");
 
   const attributes = (match[1] ?? "").replace(
     /\sfill\s*=\s*(["'])[^"']*\1/gi,
@@ -1156,13 +1080,8 @@ function findBackgroundLayers(
 function nativeBase(page: PageData, color: string): void {
   const background = page.background;
   if (!background || typeof background.colorContainer?.set !== "function") {
-    throw new LocalizedError(
-      defineMessage({
-        defaultMessage:
-          "Canva does not allow changing this page's background color directly.",
-        description:
-          "Error while accessing or editing a Canva design or asset.",
-      }),
+    throw new Error(
+      "Canva does not allow changing this page's background color directly.",
     );
   }
   // Primero quitar una posible imagen de fondo de Canva y luego fijar el color.
@@ -1185,13 +1104,8 @@ function applyBackground(
   figuritasRef: string | null,
 ): number {
   if (!page.elements || !page.dimensions) {
-    throw new LocalizedError(
-      defineMessage({
-        defaultMessage:
-          "This page does not support editing its native background.",
-        description:
-          "Error while accessing or editing a Canva design or asset.",
-      }),
+    throw new Error(
+      "This page does not support editing its native background.",
     );
   }
 
@@ -1390,8 +1304,6 @@ type LomoResult = {
   rectChanged: boolean;
 
   textChanged: boolean;
-
-  warning: string;
 };
 
 //* Usa la misma sesión del botón principal y cambia solo el relleno de las*
@@ -1416,7 +1328,6 @@ async function recolorLomoInSession(
   hex: string,
 
   textHex: string,
-  intl: LettraIntl,
 ): Promise<LomoResult> {
   const refs = session.pageRefs.toArray();
 
@@ -1519,28 +1430,11 @@ async function recolorLomoInSession(
   }
 
   if (startIndex == null) {
-    return {
-      rectChanged: false,
-      textChanged: false,
-      warning: intl.formatMessage({
-        defaultMessage:
-          "Could not identify the spine section. No rectangles were changed.",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      }),
-    };
+    return { rectChanged: false, textChanged: false };
   }
 
   if (pairIndex < 0 || pairIndex >= totalPairs) {
-    return {
-      rectChanged: false,
-      textChanged: false,
-      warning: intl.formatMessage({
-        defaultMessage: "This page does not match a cover with a spine.",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      }),
-    };
+    return { rectChanged: false, textChanged: false };
   }
 
   const lomoPageIndex = startIndex + Math.floor(pairIndex / 4);
@@ -1549,33 +1443,16 @@ async function recolorLomoInSession(
 
   const lomoRef = refs[lomoPageIndex] as never;
 
-  if (!lomoRef)
-    return {
-      rectChanged: false,
-      textChanged: false,
-      warning: intl.formatMessage({
-        defaultMessage: "The matching spine page does not exist.",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      }),
-    };
+  if (!lomoRef) return { rectChanged: false, textChanged: false };
 
   let changed = false;
 
   let textChanged = false;
 
-  let problem = "";
-
   await session.helpers.openPage(lomoRef, async ({ page: rawPage }) => {
     const page = rawPage as PageData;
 
     if (page.type !== "absolute" || page.locked) {
-      problem = intl.formatMessage({
-        defaultMessage: "The spine page is locked or cannot be edited.",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      });
-
       return;
     }
 
@@ -1591,26 +1468,12 @@ async function recolorLomoInSession(
       (expectedColumns < 4 && isFirstLomoPage(page));
 
     if (!aligned) {
-      problem = intl.formatMessage({
-        defaultMessage:
-          "Could not reliably identify the columns on this spine page.",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      });
-
       return;
     }
 
     const target = candidates[position];
 
     if (!target || target.element.locked || !target.colorContainer.set) {
-      problem = intl.formatMessage({
-        defaultMessage:
-          "The spine rectangle is locked or its color cannot be changed.",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      });
-
       return;
     }
 
@@ -1621,13 +1484,6 @@ async function recolorLomoInSession(
     const label = findTextForLomo(page, candidates, position);
 
     if (!label?.text) {
-      problem = intl.formatMessage({
-        defaultMessage:
-          "The rectangle was updated, but its spine text could not be reliably identified.",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      });
-
       return;
     }
 
@@ -1635,13 +1491,6 @@ async function recolorLomoInSession(
       const content = label.text.readPlaintext();
 
       if (!content.trim()) {
-        problem = intl.formatMessage({
-          defaultMessage:
-            "The rectangle was updated, but the spine text is empty.",
-          description:
-            "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-        });
-
         return;
       }
 
@@ -1654,34 +1503,12 @@ async function recolorLomoInSession(
       );
 
       textChanged = true;
-    } catch (error) {
-      problem = intl.formatMessage(
-        {
-          defaultMessage:
-            "The rectangle was updated, but Canva could not recolor its text: {v0}",
-          description:
-            "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-        },
-        { v0: describeError(error, intl) },
-      );
+    } catch {
+      //* El rectángulo ya cambió; el texto conserva su color.*
     }
   });
 
-  return {
-    rectChanged: changed,
-
-    textChanged,
-
-    warning:
-      problem ||
-      (changed
-        ? ""
-        : intl.formatMessage({
-            defaultMessage: "Could not update the spine.",
-            description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-          })),
-  };
+  return { rectChanged: changed, textChanged };
 }
 
 //* Comparamos el contenido completo para no tocar títulos ni otros textos.*
@@ -1870,6 +1697,14 @@ function recolorBackNames(
   return changed;
 }
 
+type CoverPart =
+  | "background"
+  | "strip"
+  | "backText"
+  | "illustrations"
+  | "spine"
+  | "spineText";
+
 type NoticeTone = "progress" | "positive" | "warn" | "critical";
 
 type Notice = { tone: NoticeTone; text: string };
@@ -1931,16 +1766,75 @@ export const App = () => {
   const running = useRef(false);
 
   const defaultPalette = PALETTES[0];
-  if (!defaultPalette)
-    throw new Error(
-      intl.formatMessage({
-        defaultMessage: "No palette definitions available.",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      }),
-    );
+  if (!defaultPalette) throw new Error("No palette definitions available.");
   const palette: Palette =
     PALETTES.find((item) => item.value === selected) ?? defaultPalette;
+
+  const describeFailure = (error: unknown, fallback: string): string => {
+    if (error instanceof LocalizedError)
+      return intl.formatMessage(error.descriptor);
+
+    if (isRateLimit(error))
+      return intl.formatMessage({
+        defaultMessage: "Canva is busy. Wait a minute and try again.",
+        description:
+          "Error shown below a button when Canva temporarily limits requests.",
+      });
+
+    return fallback;
+  };
+
+  const lockedPagesMessage = (pages: number[]): string =>
+    intl.formatMessage(
+      {
+        defaultMessage:
+          "{pageCount, plural, one {We couldn't change this page: {pages}. Unlock it and try again.} other {We couldn't change these pages: {pages}. Unlock them and try again.}}",
+        description:
+          "Warning shown below a button. {pages} is a list of page numbers, such as 3 and 5.",
+      },
+      { pageCount: pages.length, pages: intl.formatList(pages.map(String)) },
+    );
+
+  const partLabel = (part: CoverPart): string => {
+    switch (part) {
+      case "background":
+        return intl.formatMessage({
+          defaultMessage: "background",
+          description:
+            "Part of a notebook cover, used inside a list of parts that did not change.",
+        });
+      case "strip":
+        return intl.formatMessage({
+          defaultMessage: "side strip",
+          description:
+            "Vertical color band on a notebook cover, used inside a list of parts that did not change.",
+        });
+      case "backText":
+        return intl.formatMessage({
+          defaultMessage: "back cover text",
+          description:
+            "Student name on the back cover, used inside a list of parts that did not change.",
+        });
+      case "illustrations":
+        return intl.formatMessage({
+          defaultMessage: "illustrations",
+          description:
+            "Drawings on a notebook cover, used inside a list of parts that did not change.",
+        });
+      case "spine":
+        return intl.formatMessage({
+          defaultMessage: "spine",
+          description:
+            "Narrow edge of a notebook that joins the covers, used inside a list of parts that did not change.",
+        });
+      default:
+        return intl.formatMessage({
+          defaultMessage: "spine text",
+          description:
+            "Text on the narrow edge of a notebook, used inside a list of parts that did not change.",
+        });
+    }
+  };
 
   const apply = async () => {
     if (running.current) return;
@@ -1949,47 +1843,42 @@ export const App = () => {
 
     setBusy(true);
 
-    let fase = intl.formatMessage({
-      defaultMessage: "identifying the cover pair",
-      description:
-        "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-    });
+    showPaletteNotice(
+      "progress",
+      intl.formatMessage(
+        {
+          defaultMessage: "Applying {palette}…",
+          description:
+            "Progress text shown while a palette is applied. {palette} is a color name, such as Sky blue.",
+        },
+        { palette: palette.label },
+      ),
+    );
 
     try {
-      showPaletteNotice(
-        "progress",
-        intl.formatMessage({
-          defaultMessage: "Finding the current page and its matching cover...",
-          description:
-            "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-        }),
-      );
-
       let currentId: string | undefined;
+
+      let supported = true;
 
       await openDesign({ type: "current_page" }, async (session) => {
         const page = session.page as unknown as PageData;
 
-        if (page.type !== "absolute")
-          throw new Error(
-            intl.formatMessage({
-              defaultMessage: "This page is not supported.",
-              description:
-                "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-            }),
-          );
+        supported = page.type === "absolute";
 
         currentId = page.id;
       });
 
-      if (!currentId)
-        throw new Error(
-          intl.formatMessage({
-            defaultMessage: "Canva did not provide the page ID.",
+      if (!supported)
+        throw new LocalizedError(
+          defineMessage({
+            defaultMessage:
+              "We can't use this type of page. Open a Lettra cover and try again.",
             description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
+              "Error shown when the open page cannot be edited. Lettra is a brand name; do not translate it.",
           }),
         );
+
+      if (!currentId) throw new Error("Canva did not provide the page ID.");
 
       let firstIndex = -1;
 
@@ -2018,25 +1907,11 @@ export const App = () => {
           if (currentIndex >= 0) break;
         }
 
-        if (currentIndex < 0)
-          throw new Error(
-            intl.formatMessage({
-              defaultMessage: "Could not find the current page.",
-              description:
-                "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-            }),
-          );
+        if (currentIndex < 0) return;
 
         firstIndex = Math.floor(currentIndex / 2) * 2;
 
-        if (firstIndex + 1 >= refs.length)
-          throw new Error(
-            intl.formatMessage({
-              defaultMessage: "This page has no back cover on the next page.",
-              description:
-                "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-            }),
-          );
+        if (firstIndex + 1 >= refs.length) return;
 
         for (const index of [firstIndex, firstIndex + 1]) {
           const ref = refs[index];
@@ -2054,33 +1929,17 @@ export const App = () => {
         }
       });
 
-      if (firstIndex < 0 || firstIndex + 1 >= pageCount) {
-        throw new Error(
-          intl.formatMessage({
-            defaultMessage: "Could not identify the cover pair.",
+      if (firstIndex < 0) throw new Error("Could not find the current page.");
+
+      if (firstIndex + 1 >= pageCount)
+        throw new LocalizedError(
+          defineMessage({
+            defaultMessage:
+              "The back cover is missing. Add it on the next page and try again.",
             description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
+              "Error shown when the open cover has no back cover on the following page.",
           }),
         );
-      }
-
-      fase = intl.formatMessage({
-        defaultMessage: "preparing decorations and the solid background",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      });
-
-      showPaletteNotice(
-        "progress",
-        intl.formatMessage(
-          {
-            defaultMessage: "Preparing {v0} for pages {v1} and {v2}...",
-            description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-          },
-          { v0: palette.label, v1: firstIndex + 1, v2: firstIndex + 2 },
-        ),
-      );
 
       const refsByIndex = new Map<number, string>();
 
@@ -2094,40 +1953,11 @@ export const App = () => {
           );
       }
 
-      let images = 0;
+      let appliedChanges = 0;
 
-      let strips = 0;
+      const failedParts = new Set<CoverPart>();
 
-      let backgrounds = 0;
-
-      let backNamesColored = 0;
-
-      let lomos = 0;
-
-      let lomoTexts = 0;
-
-      // Avisos que solo informan: no indican que algo haya fallado.
-      let infoNotices = 0;
-
-      const warnings: string[] = [];
-
-      fase = intl.formatMessage({
-        defaultMessage: "opening the design for editing",
-        description:
-          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-      });
-
-      showPaletteNotice(
-        "progress",
-        intl.formatMessage(
-          {
-            defaultMessage: "Applying {v0} to both pages...",
-            description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-          },
-          { v0: palette.label },
-        ),
-      );
+      const lockedPages: number[] = [];
 
       await openDesign({ type: "all_pages" }, async (session) => {
         const refs = session.pageRefs.toArray();
@@ -2136,16 +1966,7 @@ export const App = () => {
           const ref = refs[index];
 
           if (!ref || ref.type !== "absolute") {
-            warnings.push(
-              intl.formatMessage(
-                {
-                  defaultMessage: "Page {v0} is not supported.",
-                  description:
-                    "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                },
-                { v0: index + 1 },
-              ),
-            );
+            lockedPages.push(index + 1);
 
             continue;
           }
@@ -2154,150 +1975,59 @@ export const App = () => {
             const page = result.page as unknown as PageData;
 
             if (page.type !== "absolute" || page.locked) {
-              warnings.push(
-                intl.formatMessage(
-                  {
-                    defaultMessage: "Page {v0} is locked or not supported.",
-                    description:
-                      "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                  },
-                  { v0: index + 1 },
-                ),
-              );
+              lockedPages.push(index + 1);
 
               return;
             }
 
             const match = svgByIndex.get(index) ?? null;
 
-            {
-              fase = intl.formatMessage(
-                {
-                  defaultMessage: "updating the background on page {v0}",
-                  description:
-                    "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                },
-                { v0: index + 1 },
-              );
+            try {
+              applyBackground(page, palette, match?.oldRef ?? null);
 
-              try {
-                const removed = applyBackground(
-                  page,
-                  palette,
-                  match?.oldRef ?? null,
-                );
-                backgrounds++;
-                if (removed > 0) {
-                  infoNotices++;
-                  warnings.push(
-                    intl.formatMessage(
-                      {
-                        defaultMessage:
-                          "Page {v0}: removed {v1} previous Lettra Colors PNG backgrounds.",
-                        description:
-                          "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                      },
-                      { v0: index + 1, v1: removed },
-                    ),
-                  );
-                }
-              } catch (error) {
-                warnings.push(
-                  intl.formatMessage(
-                    {
-                      defaultMessage: "Background on page {v0}: {v1}",
-                      description:
-                        "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                    },
-                    { v0: index + 1, v1: describeError(error, intl) },
-                  ),
-                );
-              }
+              appliedChanges++;
+            } catch {
+              failedParts.add("background");
             }
 
-            {
-              fase = intl.formatMessage(
-                {
-                  defaultMessage: "updating the strip on page {v0}",
-                  description:
-                    "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                },
-                { v0: index + 1 },
-              );
+            const strip = getStrip(page);
 
-              const strip = getStrip(page);
+            if (strip) {
+              strip.set?.({
+                type: "solid",
+                color: palette.strip.toLowerCase(),
+              });
 
-              if (strip) {
-                strip.set?.({
-                  type: "solid",
-                  color: palette.strip.toLowerCase(),
-                });
-
-                strips++;
-              } else {
-                warnings.push(
-                  intl.formatMessage(
-                    {
-                      defaultMessage: "Page {v0}: no matching strip found.",
-                      description:
-                        "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                    },
-                    { v0: index + 1 },
-                  ),
-                );
-              }
+              appliedChanges++;
+            } else {
+              failedParts.add("strip");
             }
 
             //* La página 2, 4, 6... es la contraportada.*
 
             if (index % 2 === 1) {
               try {
-                backNamesColored += recolorBackNames(
+                appliedChanges += recolorBackNames(
                   page,
                   getBackTextColor(palette),
                   newNames,
                   newSurnames,
                 );
-              } catch (error) {
-                warnings.push(
-                  intl.formatMessage(
-                    {
-                      defaultMessage: "Back cover text on page {v0}: {v1}",
-                      description:
-                        "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                    },
-                    { v0: index + 1, v1: describeError(error, intl) },
-                  ),
-                );
+              } catch {
+                failedParts.add("backText");
               }
             }
 
-            {
-              fase = intl.formatMessage(
-                {
-                  defaultMessage: "updating decorations on page {v0}",
-                  description:
-                    "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                },
-                { v0: index + 1 },
-              );
+            const newSvgRef = refsByIndex.get(index);
 
-              const newSvgRef = refsByIndex.get(index);
-
-              if (match && newSvgRef) {
-                if (replaceFiguritas(page, match.oldRef, newSvgRef)) images++;
-              } else {
-                warnings.push(
-                  intl.formatMessage(
-                    {
-                      defaultMessage: "Page {v0}: no SVG decorations found.",
-                      description:
-                        "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                    },
-                    { v0: index + 1 },
-                  ),
-                );
-              }
+            if (
+              match &&
+              newSvgRef &&
+              replaceFiguritas(page, match.oldRef, newSvgRef)
+            ) {
+              appliedChanges++;
+            } else {
+              failedParts.add("illustrations");
             }
           });
         }
@@ -2307,12 +2037,6 @@ export const App = () => {
         //* Si la estructura no coincide, conservamos el resto del diseño.*
 
         try {
-          fase = intl.formatMessage({
-            defaultMessage: "updating the matching spine",
-            description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-          });
-
           const lomoResult = await recolorLomoInSession(
             session as unknown as Parameters<typeof recolorLomoInSession>[0],
 
@@ -2321,139 +2045,88 @@ export const App = () => {
             palette.strip,
 
             getLomoTextColor(palette),
-            intl,
           );
 
-          if (lomoResult.rectChanged) lomos++;
+          if (lomoResult.rectChanged) appliedChanges++;
+          else failedParts.add("spine");
 
-          if (lomoResult.textChanged) lomoTexts++;
-
-          if (lomoResult.warning)
-            warnings.push(
-              intl.formatMessage(
-                {
-                  defaultMessage: "Spine: {v0}",
-                  description:
-                    "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                },
-                { v0: lomoResult.warning },
-              ),
-            );
-        } catch (error) {
-          warnings.push(
-            intl.formatMessage(
-              {
-                defaultMessage: "Spine: {v0}",
-                description:
-                  "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-              },
-              { v0: describeError(error, intl) },
-            ),
-          );
+          if (lomoResult.textChanged) appliedChanges++;
+          else if (lomoResult.rectChanged) failedParts.add("spineText");
+        } catch {
+          failedParts.add("spine");
         }
 
-        if (
-          images ||
-          strips ||
-          backgrounds ||
-          backNamesColored ||
-          lomos ||
-          lomoTexts
-        ) {
-          fase = intl.formatMessage({
-            defaultMessage: "saving changes",
-            description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-          });
-
-          showPaletteNotice(
-            "progress",
-            intl.formatMessage(
-              {
-                defaultMessage:
-                  "Saving changes. Decorations: {v0}. Strips: {v1}. Backgrounds: {v2}. Spines: {v3}. Spine text boxes: {v4}. Back cover text boxes: {v5}.",
-                description:
-                  "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-              },
-              {
-                v0: images,
-                v1: strips,
-                v2: backgrounds,
-                v3: lomos,
-                v4: lomoTexts,
-                v5: backNamesColored,
-              },
-            ),
-          );
-
-          await session.sync();
-        }
+        if (appliedChanges > 0) await session.sync();
       });
 
-      const appliedChanges =
-        images + strips + backgrounds + backNamesColored + lomos + lomoTexts;
-      const tone: NoticeTone =
-        appliedChanges === 0
-          ? "critical"
-          : warnings.length > infoNotices
-            ? "warn"
-            : "positive";
+      const pages = { firstPage: firstIndex + 1, secondPage: firstIndex + 2 };
 
-      showPaletteNotice(
-        tone,
-        intl.formatMessage(
-          {
-            defaultMessage:
-              "Updated pages {v0} and {v1}. Decorations: {v2}. Strips: {v3}. Backgrounds: {v4}. Spines: {v5}. Spine text boxes: {v6}. Back cover text boxes: {v7}.{v8}",
-            description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-          },
-          {
-            v0: firstIndex + 1,
-            v1: firstIndex + 2,
-            v2: images,
-            v3: strips,
-            v4: backgrounds,
-            v5: lomos,
-            v6: lomoTexts,
-            v7: backNamesColored,
-            v8: warnings.length
-              ? intl.formatMessage(
-                  {
-                    defaultMessage: " Notices: {v0}",
-                    description:
-                      "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                  },
-                  { v0: warnings.join(" | ") },
-                )
-              : "",
-          },
-        ),
-      );
-    } catch (error) {
-      if (isRateLimit(error)) {
-        showPaletteNotice(
-          "critical",
-          intl.formatMessage({
-            defaultMessage:
-              "Canva temporarily limited requests. Wait a moment and try again.",
-            description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-          }),
-        );
-      } else {
+      if (appliedChanges === 0) {
         showPaletteNotice(
           "critical",
           intl.formatMessage(
             {
-              defaultMessage: "Error while {v0}: {v1}",
+              defaultMessage:
+                "We couldn't change pages {firstPage} and {secondPage}. Unlock them and try again.",
               description:
-                "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
+                "Error shown when a palette changed nothing. The values are page numbers.",
             },
-            { v0: fase, v1: describeError(error, intl) },
+            pages,
           ),
         );
+
+        return;
       }
+
+      const problems: string[] = [];
+
+      if (lockedPages.length > 0)
+        problems.push(lockedPagesMessage(lockedPages));
+
+      if (failedParts.size > 0)
+        problems.push(
+          intl.formatMessage(
+            {
+              defaultMessage:
+                "We couldn't change: {parts}. Check they're unlocked, then try again.",
+              description:
+                "Warning shown when only some cover parts changed. {parts} is a list, such as illustrations and spine.",
+            },
+            { parts: intl.formatList([...failedParts].map(partLabel)) },
+          ),
+        );
+
+      if (problems.length > 0) {
+        showPaletteNotice("warn", problems.join(" "));
+
+        return;
+      }
+
+      showPaletteNotice(
+        "positive",
+        intl.formatMessage(
+          {
+            defaultMessage:
+              "Pages {firstPage} and {secondPage} now use {palette}.",
+            description:
+              "Success message. The first two values are page numbers and {palette} is a color name, such as Sky blue.",
+          },
+          { ...pages, palette: palette.label },
+        ),
+      );
+    } catch (error) {
+      showPaletteNotice(
+        "critical",
+        describeFailure(
+          error,
+          intl.formatMessage({
+            defaultMessage:
+              "We couldn't apply the palette. Try again in a few moments.",
+            description:
+              "Error shown when applying a palette fails for an unknown reason.",
+          }),
+        ),
+      );
     } finally {
       running.current = false;
 
@@ -2510,10 +2183,9 @@ export const App = () => {
       showDetailsNotice(
         "critical",
         intl.formatMessage({
-          defaultMessage:
-            "Enter at least one field: first names, last names, or grade.",
+          defaultMessage: "Enter a first name, last name, or grade.",
           description:
-            "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
+            "Error shown below the button when all three student details fields are empty.",
         }),
       );
 
@@ -2528,9 +2200,9 @@ export const App = () => {
       showDetailsNotice(
         "progress",
         intl.formatMessage({
-          defaultMessage: "Looking for matching text on all pages...",
+          defaultMessage: "Checking your pages…",
           description:
-            "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
+            "Progress text shown while the student details are applied.",
         }),
       );
 
@@ -2542,7 +2214,7 @@ export const App = () => {
 
       const touchedPages = new Set<number>();
 
-      const warnings: string[] = [];
+      const lockedPages: number[] = [];
 
       let scannedPages = 0;
 
@@ -2566,16 +2238,7 @@ export const App = () => {
             const data = page as unknown as PageData;
 
             if (data.type !== "absolute" || data.locked || !data.elements) {
-              warnings.push(
-                intl.formatMessage(
-                  {
-                    defaultMessage: "Page {v0} is locked or not supported.",
-                    description:
-                      "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                  },
-                  { v0: index + 1 },
-                ),
-              );
+              lockedPages.push(index + 1);
 
               return;
             }
@@ -2614,11 +2277,12 @@ export const App = () => {
               "progress",
               intl.formatMessage(
                 {
-                  defaultMessage: "Checked {v0} of {v1} pages...",
+                  defaultMessage:
+                    "Checked {checkedCount} of {totalCount, plural, one {# page} other {# pages}}…",
                   description:
-                    "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
+                    "Progress text shown while the student details are applied to a long design.",
                 },
-                { v0: scannedPages, v1: totalPages },
+                { checkedCount: scannedPages, totalCount: totalPages },
               ),
             );
           }
@@ -2634,34 +2298,17 @@ export const App = () => {
         0,
       );
 
-      if (total === 0) {
-        showDetailsNotice(
-          "critical",
-          intl.formatMessage(
-            {
-              defaultMessage:
-                "Checked {v0} pages and found no matching text boxes. Looked for NOMBRES, APELLIDOS, and GRADO (also 3\u00b0 A). Previously replaced placeholders will no longer match.{v1}",
-              description:
-                "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-            },
-            {
-              v0: scannedPages,
-              v1: warnings.length
-                ? intl.formatMessage(
-                    {
-                      defaultMessage: " Notices: {v0}",
-                      description:
-                        "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                    },
-                    { v0: warnings.slice(0, 5).join(" | ") },
-                  )
-                : "",
-            },
-          ),
-        );
+      const problems: string[] = [];
 
-        return;
-      }
+      if (total === 0 && lockedPages.length < scannedPages)
+        problems.push(
+          intl.formatMessage({
+            defaultMessage:
+              "We couldn't find NOMBRES, APELLIDOS, or GRADO. Use a template that still has those words.",
+            description:
+              "Error shown when no text was replaced. Keep NOMBRES, APELLIDOS, and GRADO in Spanish: they are the exact words in the template.",
+          }),
+        );
 
       const missing = wanted
 
@@ -2669,59 +2316,53 @@ export const App = () => {
 
         .map((item) => item.label);
 
-      const tone: NoticeTone =
-        missing.length > 0 || warnings.length > 0 ? "warn" : "positive";
+      if (total > 0 && missing.length > 0)
+        problems.push(
+          intl.formatMessage(
+            {
+              defaultMessage:
+                "We couldn't find a place for: {fields}. Check that text in your template.",
+              description:
+                "Warning shown when some details were not applied. {fields} is a list of field names, such as First names and Grade.",
+            },
+            { fields: intl.formatList(missing) },
+          ),
+        );
+
+      if (lockedPages.length > 0)
+        problems.push(lockedPagesMessage(lockedPages));
+
+      if (total === 0) {
+        showDetailsNotice("critical", problems.join(" "));
+
+        return;
+      }
+
+      const updated = intl.formatMessage(
+        {
+          defaultMessage:
+            "We updated the student details on {pageCount, plural, one {# page} other {# pages}}.",
+          description:
+            "Success message shown after the student details are applied.",
+        },
+        { pageCount: touchedPages.size },
+      );
 
       showDetailsNotice(
-        tone,
-        intl.formatMessage(
-          {
-            defaultMessage:
-              "Student details applied. Text boxes updated: {v0}. Pages changed: {v1}. Pages checked: {v2} of {v3}. First names: {v4}. Last names: {v5}. Grades: {v6}.{v7}{v8}",
-            description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-          },
-          {
-            v0: total,
-            v1: touchedPages.size,
-            v2: scannedPages,
-            v3: totalPages,
-            v4: changed.nombres ?? 0,
-            v5: changed.apellidos ?? 0,
-            v6: changed.grado ?? 0,
-            v7: missing.length
-              ? intl.formatMessage(
-                  {
-                    defaultMessage: " No matches for: {v0}.",
-                    description:
-                      "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                  },
-                  { v0: missing.join(", ") },
-                )
-              : "",
-            v8: warnings.length
-              ? intl.formatMessage(
-                  {
-                    defaultMessage: " Notices: {v0}",
-                    description:
-                      "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-                  },
-                  { v0: warnings.slice(0, 5).join(" | ") },
-                )
-              : "",
-          },
-        ),
+        problems.length > 0 ? "warn" : "positive",
+        [updated, ...problems].join(" "),
       );
     } catch (error) {
       showDetailsNotice(
         "critical",
-        intl.formatMessage(
-          {
-            defaultMessage: "Could not personalize the design: {v0}",
+        describeFailure(
+          error,
+          intl.formatMessage({
+            defaultMessage:
+              "We couldn't apply the details. Try again in a few moments.",
             description:
-              "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
-          },
-          { v0: describeError(error, intl) },
+              "Error shown when applying the student details fails for an unknown reason.",
+          }),
         ),
       );
     } finally {
@@ -2833,7 +2474,7 @@ export const App = () => {
                 {...props}
                 onChange={(value) => updateDetail(setNewGrade, value)}
                 placeholder={intl.formatMessage({
-                  defaultMessage: "e.g. Grade 3, Class A",
+                  defaultMessage: "Grade 3, Class A",
                   description:
                     "Example of a grade and class in an empty input.",
                 })}
@@ -2842,8 +2483,7 @@ export const App = () => {
           />
           <Text size="small">
             {intl.formatMessage({
-              defaultMessage:
-                "Leave any fields you do not want to change blank.",
+              defaultMessage: "Only the fields you fill in will change.",
               description: "Hint for the optional student details fields.",
             })}
           </Text>
