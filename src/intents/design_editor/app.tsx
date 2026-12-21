@@ -189,7 +189,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Sky blue",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "celeste",
     light: "#A8E0F2",
@@ -201,7 +202,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Blue",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "azul",
     light: "#759BE8",
@@ -213,7 +215,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Navy blue",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "azul-marino",
     light: "#365B91",
@@ -225,7 +228,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Red",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "rojo",
     light: "#E63B43",
@@ -237,7 +241,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Purple",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "morado",
     light: "#AC72D9",
@@ -249,7 +254,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Yellow",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "amarillo",
     light: "#FFEC9B",
@@ -261,7 +267,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Orange",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. The color, not the fruit. Max. number of characters: 25",
     }),
     value: "naranja",
     light: "#FFAA63",
@@ -273,7 +280,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Green",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "verde",
     light: "#A6DDB0",
@@ -285,7 +293,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "White",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "blanco",
     light: "#FFFFFF",
@@ -298,7 +307,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Cream",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. The off-white color, not the food. Max. number of characters: 25",
     }),
     value: "crema",
     light: "#F3E2C8",
@@ -310,7 +320,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Pink",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. The color, not the flower. Max. number of characters: 25",
     }),
     value: "rosado",
     light: "#F6AED2",
@@ -322,7 +333,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Gold",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. The metallic color, not the metal. Max. number of characters: 25",
     }),
     value: "dorado",
     light: "#F7D583",
@@ -334,7 +346,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Black",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "negro",
     light: "#555555",
@@ -346,7 +359,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Lime green",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "verde-limon",
     light: "#DCF295",
@@ -358,7 +372,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Dark green",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "verde-oscuro",
     light: "#78AD89",
@@ -370,7 +385,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Light green",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "verde-claro",
     light: "#A8E38C",
@@ -382,7 +398,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Turquoise",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "turquesa",
     light: "#A5E7E1",
@@ -394,7 +411,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Fuchsia",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "fucsia",
     light: "#EB65B5",
@@ -406,7 +424,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Silver",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. The metallic color, not the metal. Max. number of characters: 25",
     }),
     value: "plateado",
     light: "#C8D1DF",
@@ -418,7 +437,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Lilac",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. The color, not the flower. Max. number of characters: 25",
     }),
     value: "lila",
     light: "#DAC2F6",
@@ -430,7 +450,8 @@ const PALETTE_DEFINITIONS: (Omit<Palette, "label"> & {
   {
     label: defineMessage({
       defaultMessage: "Brown",
-      description: "Name of a cover color palette.",
+      description:
+        "Color name in the palette dropdown for a notebook cover. Max. number of characters: 25",
     }),
     value: "marron",
     light: "#B07B51",
@@ -1778,7 +1799,7 @@ export const App = () => {
       return intl.formatMessage({
         defaultMessage: "Canva is busy. Wait a minute and try again.",
         description:
-          "Error shown below a button when Canva temporarily limits requests.",
+          'Error below the "Apply cover palette" or "Apply details to all pages" button when Canva temporarily limits requests. "Busy" means it has too much to process right now. Max. number of characters: 140',
       });
 
     return fallback;
@@ -1790,7 +1811,7 @@ export const App = () => {
         defaultMessage:
           "{pageCount, plural, one {We couldn't change this page: {pages}. Unlock it and try again.} other {We couldn't change these pages: {pages}. Unlock them and try again.}}",
         description:
-          "Warning shown below a button. {pages} is a list of page numbers, such as 3 and 5.",
+          'Message below a button when some design pages are locked. {pageCount} selects singular or plural, and {pages} is a list of page numbers, such as 3 and 5. "Unlock" is a verb. Max. number of characters: 140',
       },
       { pageCount: pages.length, pages: intl.formatList(pages.map(String)) },
     );
@@ -1801,37 +1822,37 @@ export const App = () => {
         return intl.formatMessage({
           defaultMessage: "background",
           description:
-            "Part of a notebook cover, used inside a list of parts that did not change.",
+            'Background color of a notebook cover. Noun in lowercase, placed inside a list in the warning "We couldn\'t change: ...". Max. number of characters: 30',
         });
       case "strip":
         return intl.formatMessage({
           defaultMessage: "side strip",
           description:
-            "Vertical color band on a notebook cover, used inside a list of parts that did not change.",
+            'Vertical color band on the side of a notebook cover. Noun in lowercase, placed inside a list in the warning "We couldn\'t change: ...". Max. number of characters: 30',
         });
       case "backText":
         return intl.formatMessage({
           defaultMessage: "back cover text",
           description:
-            "Student name on the back cover, used inside a list of parts that did not change.",
+            'Student name printed on the back cover of a notebook. Noun in lowercase, placed inside a list in the warning "We couldn\'t change: ...". Max. number of characters: 30',
         });
       case "illustrations":
         return intl.formatMessage({
           defaultMessage: "illustrations",
           description:
-            "Drawings on a notebook cover, used inside a list of parts that did not change.",
+            'Drawings on a notebook cover. Noun in lowercase, placed inside a list in the warning "We couldn\'t change: ...". Max. number of characters: 30',
         });
       case "spine":
         return intl.formatMessage({
           defaultMessage: "spine",
           description:
-            "Narrow edge of a notebook that joins the covers, used inside a list of parts that did not change.",
+            'Narrow edge of a notebook that joins the front and back covers, not a body part. Noun in lowercase, placed inside a list in the warning "We couldn\'t change: ...". Max. number of characters: 30',
         });
       default:
         return intl.formatMessage({
           defaultMessage: "spine text",
           description:
-            "Text on the narrow edge of a notebook, used inside a list of parts that did not change.",
+            'Text on the narrow edge of a notebook that joins the front and back covers. Noun in lowercase, placed inside a list in the warning "We couldn\'t change: ...". Max. number of characters: 30',
         });
     }
   };
@@ -1849,7 +1870,7 @@ export const App = () => {
         {
           defaultMessage: "Applying {palette}…",
           description:
-            "Progress text shown while a palette is applied. {palette} is a color name, such as Sky blue.",
+            'Progress text below the "Apply cover palette" button. {palette} is a color name, such as Sky blue. Max. number of characters: 60',
         },
         { palette: palette.label },
       ),
@@ -1874,7 +1895,7 @@ export const App = () => {
             defaultMessage:
               "We can't use this type of page. Open a Lettra cover and try again.",
             description:
-              "Error shown when the open page cannot be edited. Lettra is a brand name; do not translate it.",
+              'Error below the "Apply cover palette" button when the open page cannot be edited. Lettra is a brand name; do not translate it. "Cover" is the front of a notebook. Max. number of characters: 140',
           }),
         );
 
@@ -1937,7 +1958,7 @@ export const App = () => {
             defaultMessage:
               "The back cover is missing. Add it on the next page and try again.",
             description:
-              "Error shown when the open cover has no back cover on the following page.",
+              'Error below the "Apply cover palette" button when the open notebook cover has no back cover on the following page. Max. number of characters: 140',
           }),
         );
 
@@ -2069,7 +2090,7 @@ export const App = () => {
               defaultMessage:
                 "We couldn't change pages {firstPage} and {secondPage}. Unlock them and try again.",
               description:
-                "Error shown when a palette changed nothing. The values are page numbers.",
+                'Error below the "Apply cover palette" button when no colors changed. {firstPage} and {secondPage} are page numbers. "Unlock" is a verb. Max. number of characters: 140',
             },
             pages,
           ),
@@ -2090,7 +2111,7 @@ export const App = () => {
               defaultMessage:
                 "We couldn't change: {parts}. Check they're unlocked, then try again.",
               description:
-                "Warning shown when only some cover parts changed. {parts} is a list, such as illustrations and spine.",
+                'Warning below the "Apply cover palette" button when only some parts of a notebook cover changed. {parts} is a list, such as illustrations and spine. Max. number of characters: 140',
             },
             { parts: intl.formatList([...failedParts].map(partLabel)) },
           ),
@@ -2109,7 +2130,7 @@ export const App = () => {
             defaultMessage:
               "Pages {firstPage} and {secondPage} now use {palette}.",
             description:
-              "Success message. The first two values are page numbers and {palette} is a color name, such as Sky blue.",
+              'Success message below the "Apply cover palette" button. {firstPage} and {secondPage} are page numbers, and {palette} is a color name, such as Sky blue. Max. number of characters: 100',
           },
           { ...pages, palette: palette.label },
         ),
@@ -2123,7 +2144,7 @@ export const App = () => {
             defaultMessage:
               "We couldn't apply the palette. Try again in a few moments.",
             description:
-              "Error shown when applying a palette fails for an unknown reason.",
+              'Error below the "Apply cover palette" button when the colors could not be changed for an unknown reason. Max. number of characters: 140',
           }),
         ),
       );
@@ -2150,7 +2171,8 @@ export const App = () => {
         key: "nombres",
         label: intl.formatMessage({
           defaultMessage: "First names",
-          description: "Name of a student details field.",
+          description:
+            "The student's given names. Field name placed inside a list in the warning \"We couldn't find a place for: ...\". Max. number of characters: 30",
         }),
         originals: ["NOMBRES"],
         replacement: newNames,
@@ -2160,7 +2182,8 @@ export const App = () => {
         key: "apellidos",
         label: intl.formatMessage({
           defaultMessage: "Last names",
-          description: "Name of a student details field.",
+          description:
+            "The student's family names. Field name placed inside a list in the warning \"We couldn't find a place for: ...\". Max. number of characters: 30",
         }),
         originals: ["APELLIDOS"],
         replacement: newSurnames,
@@ -2170,7 +2193,8 @@ export const App = () => {
         key: "grado",
         label: intl.formatMessage({
           defaultMessage: "Grade",
-          description: "Name of a student details field.",
+          description:
+            "The student's school year and class, not an exam score. Field name placed inside a list in the warning \"We couldn't find a place for: ...\". Max. number of characters: 30",
         }),
         originals: ["GRADO", "3° A", "3°A"],
         replacement: newGrade,
@@ -2185,7 +2209,7 @@ export const App = () => {
         intl.formatMessage({
           defaultMessage: "Enter a first name, last name, or grade.",
           description:
-            "Error shown below the button when all three student details fields are empty.",
+            'Error below the "Apply details to all pages" button when all three student details fields are empty. "Grade" is a school year, not an exam score. Max. number of characters: 140',
         }),
       );
 
@@ -2202,7 +2226,7 @@ export const App = () => {
         intl.formatMessage({
           defaultMessage: "Checking your pages…",
           description:
-            "Progress text shown while the student details are applied.",
+            'Progress text below the "Apply details to all pages" button while the app looks for the text to replace. Max. number of characters: 60',
         }),
       );
 
@@ -2280,7 +2304,7 @@ export const App = () => {
                   defaultMessage:
                     "Checked {checkedCount} of {totalCount, plural, one {# page} other {# pages}}…",
                   description:
-                    "Progress text shown while the student details are applied to a long design.",
+                    'Progress text below the "Apply details to all pages" button in a long design. {checkedCount} is the number of pages checked so far, and {totalCount} is the number of pages in the design. Max. number of characters: 60',
                 },
                 { checkedCount: scannedPages, totalCount: totalPages },
               ),
@@ -2306,7 +2330,7 @@ export const App = () => {
             defaultMessage:
               "We couldn't find NOMBRES, APELLIDOS, or GRADO. Use a template that still has those words.",
             description:
-              "Error shown when no text was replaced. Keep NOMBRES, APELLIDOS, and GRADO in Spanish: they are the exact words in the template.",
+              'Error below the "Apply details to all pages" button when no text was replaced. Keep NOMBRES, APELLIDOS, and GRADO in Spanish: they are the exact words in the template. Max. number of characters: 140',
           }),
         );
 
@@ -2323,7 +2347,7 @@ export const App = () => {
               defaultMessage:
                 "We couldn't find a place for: {fields}. Check that text in your template.",
               description:
-                "Warning shown when some details were not applied. {fields} is a list of field names, such as First names and Grade.",
+                'Warning below the "Apply details to all pages" button when some details were not added to the design. {fields} is a list of field names, such as First names and Grade. Max. number of characters: 140',
             },
             { fields: intl.formatList(missing) },
           ),
@@ -2343,7 +2367,7 @@ export const App = () => {
           defaultMessage:
             "We updated the student details on {pageCount, plural, one {# page} other {# pages}}.",
           description:
-            "Success message shown after the student details are applied.",
+            'Success message below the "Apply details to all pages" button. {pageCount} is the number of design pages that changed. Max. number of characters: 100',
         },
         { pageCount: touchedPages.size },
       );
@@ -2361,7 +2385,7 @@ export const App = () => {
             defaultMessage:
               "We couldn't apply the details. Try again in a few moments.",
             description:
-              "Error shown when applying the student details fails for an unknown reason.",
+              'Error below the "Apply details to all pages" button when the student details could not be added for an unknown reason. Max. number of characters: 140',
           }),
         ),
       );
@@ -2379,20 +2403,22 @@ export const App = () => {
           <Title size="small">
             {intl.formatMessage({
               defaultMessage: "Cover colors",
-              description: "Heading for the cover palette section.",
+              description:
+                "Heading of the section where the user chooses colors for a notebook cover. Noun. Max. number of characters: 30",
             })}
           </Title>
           <Text size="small">
             {intl.formatMessage({
               defaultMessage: "Open a Lettra cover or back cover.",
               description:
-                "Instruction for choosing a page in the Canva design before applying a palette.",
+                'Instruction below the "Cover colors" heading. It asks the user to open a notebook cover page in the design before choosing colors. Lettra is a brand name; do not translate it. Max. number of characters: 80',
             })}
           </Text>
           <FormField
             label={intl.formatMessage({
               defaultMessage: "Palette",
-              description: "Label for the cover color palette dropdown.",
+              description:
+                "Label of a dropdown where the user chooses a set of colors for a notebook cover. Max. number of characters: 30",
             })}
             value={selected}
             control={(props) => (
@@ -2402,7 +2428,7 @@ export const App = () => {
                   inputPlaceholder: intl.formatMessage({
                     defaultMessage: "Search by color name",
                     description:
-                      "Placeholder for searching the existing cover palettes.",
+                      "Placeholder in the search box of the color palette dropdown. The user types a color name, such as Blue. Max. number of characters: 30",
                   }),
                 }}
                 options={[...PALETTES]
@@ -2421,7 +2447,7 @@ export const App = () => {
             {intl.formatMessage({
               defaultMessage: "Apply cover palette",
               description:
-                "Button that recolors the cover, back cover, and matching spine.",
+                'Button label. It changes the colors of the open notebook cover, its back cover, and its spine. "Apply" is a verb. Max. number of characters: 40',
             })}
           </Button>
           <NoticeMessage notice={paletteNotice} />
@@ -2431,13 +2457,15 @@ export const App = () => {
           <Title size="small">
             {intl.formatMessage({
               defaultMessage: "Student details",
-              description: "Heading for the student details section.",
+              description:
+                "Heading of the section where the user enters a student's name and school grade. Noun. Max. number of characters: 30",
             })}
           </Title>
           <FormField
             label={intl.formatMessage({
               defaultMessage: "First names",
-              description: "Label for the student's first names.",
+              description:
+                "Label of the text field for the student's given names. Max. number of characters: 30",
             })}
             value={newNames}
             error={detailsMissing}
@@ -2451,7 +2479,8 @@ export const App = () => {
           <FormField
             label={intl.formatMessage({
               defaultMessage: "Last names",
-              description: "Label for the student's last names.",
+              description:
+                "Label of the text field for the student's family names. Max. number of characters: 30",
             })}
             value={newSurnames}
             error={detailsMissing}
@@ -2465,7 +2494,8 @@ export const App = () => {
           <FormField
             label={intl.formatMessage({
               defaultMessage: "Grade",
-              description: "Label for the student's grade and class.",
+              description:
+                "Label of the text field for the student's school year and class, not an exam score. Max. number of characters: 30",
             })}
             value={newGrade}
             error={detailsMissing}
@@ -2476,7 +2506,7 @@ export const App = () => {
                 placeholder={intl.formatMessage({
                   defaultMessage: "Grade 3, Class A",
                   description:
-                    "Example of a grade and class in an empty input.",
+                    'Example inside the empty "Grade" text field. Use a school year and class that are common in the target language. Max. number of characters: 30',
                 })}
               />
             )}
@@ -2484,7 +2514,8 @@ export const App = () => {
           <Text size="small">
             {intl.formatMessage({
               defaultMessage: "Only the fields you fill in will change.",
-              description: "Hint for the optional student details fields.",
+              description:
+                'Hint above the "Apply details to all pages" button. The user can leave a field empty to keep that text unchanged in the design. Max. number of characters: 80',
             })}
           </Text>
           <Button
@@ -2496,7 +2527,7 @@ export const App = () => {
             {intl.formatMessage({
               defaultMessage: "Apply details to all pages",
               description:
-                "Button that applies the entered details across the current design.",
+                'Button label. It replaces the name and grade placeholders on every page of the design. "Apply" is a verb. Max. number of characters: 40',
             })}
           </Button>
           <NoticeMessage notice={detailsNotice} />
