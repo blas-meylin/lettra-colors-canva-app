@@ -59,6 +59,9 @@ const SPANISH_PREVIEW_MESSAGES: Record<string, string> =
         "Enter a first name, last name, or grade.":
           "Escribe un nombre, apellido o grado.",
         "Checking your pages…": "Revisando tus páginas…",
+        "Checking that the text fits…": "Revisando que el texto quepa…",
+        "The text may not fit on {pageCount, plural, one {# page} other {# pages}}. Check page {firstPage} first and make the text smaller.":
+          "Quizá el texto no quepa en {pageCount, plural, one {# página} other {# páginas}}. Revisa primero la página {firstPage} y achica el texto.",
         "Checked {checkedCount} of {totalCount, plural, one {# page} other {# pages}}…":
           "Revisadas {checkedCount} de {totalCount, plural, one {# página} other {# páginas}}…",
         "We updated the student details on {pageCount, plural, one {# page} other {# pages}}.":
@@ -570,6 +573,16 @@ type ElementData = {
     formatText: (
       bounds: { index: number; length: number },
       formatting: { color: string },
+    ) => void;
+
+    readTextRegions: () => readonly {
+      text: string;
+      formatting?: { fontSize?: number };
+    }[];
+
+    formatParagraph: (
+      bounds: { index: number; length: number },
+      formatting: { fontSize: number },
     ) => void;
   };
 };
@@ -1718,6 +1731,126 @@ function recolorBackNames(
   return changed;
 }
 
+// A student detail the app wrote, with its measurements before the change.
+type PlacedDetail = {
+  key: string;
+  pageIndex: number;
+  elementIndex: number;
+  text: string;
+  height: number;
+  fontSize: number | undefined;
+};
+
+// Relative font sizes to try, from largest to smallest readable size.
+const FIT_SCALES = [0.85, 0.72, 0.6];
+
+/**
+ * Shrinks details that wrap onto a second line, because the text boxes below
+ * don't move and would overlap. The SDK can't widen a text box, so the app
+ * compares its height with the height of the original single-line label.
+ *
+ * First and last names of the same original size keep matching sizes.
+ *
+ * @returns The indexes of the pages where the text still doesn't fit.
+ */
+async function fitDetails(
+  placed: readonly PlacedDetail[],
+  openPage: (
+    pageIndex: number,
+    callback: (page: PageData) => void,
+  ) => Promise<void>,
+  sync: () => Promise<void>,
+): Promise<number[]> {
+  const pending = new Map<number, PlacedDetail[]>();
+
+  for (const detail of placed) {
+    const details = pending.get(detail.pageIndex) ?? [];
+    details.push(detail);
+    pending.set(detail.pageIndex, details);
+  }
+
+  const unresolved = new Set<number>();
+
+  // The last round only checks the smallest size.
+  for (let round = 0; round <= FIT_SCALES.length; round++) {
+    const currentScale = round === 0 ? 1 : (FIT_SCALES[round - 1] ?? 1);
+    const nextScale = FIT_SCALES[round];
+    let resized = false;
+
+    for (const [pageIndex, details] of [...pending]) {
+      let nextDetails: PlacedDetail[] = [];
+      let checked = false;
+
+      await openPage(pageIndex, (page) => {
+        checked = true;
+
+        const elements = page.elements?.toArray() ?? [];
+        const elementFor = (detail: PlacedDetail) => {
+          const element = elements[detail.elementIndex];
+          const matches =
+            element?.text &&
+            normalizedText(element.text.readPlaintext()) ===
+              normalizedText(detail.text);
+
+          return matches ? element : undefined;
+        };
+
+        const wrapped = details.filter((detail) => {
+          const element = elementFor(detail);
+
+          return element && element.height > detail.height * currentScale * 1.5;
+        });
+
+        if (wrapped.length === 0) return;
+
+        if (
+          nextScale === undefined ||
+          wrapped.some((detail) => !detail.fontSize)
+        ) {
+          unresolved.add(pageIndex);
+
+          return;
+        }
+
+        const isName = (detail: PlacedDetail) => detail.key !== "grado";
+
+        nextDetails = details.filter((detail) =>
+          wrapped.some(
+            (other) =>
+              other === detail ||
+              (isName(other) &&
+                isName(detail) &&
+                other.fontSize === detail.fontSize),
+          ),
+        );
+
+        for (const detail of nextDetails) {
+          const text = elementFor(detail)?.text;
+          if (!text || !detail.fontSize) continue;
+
+          text.formatParagraph(
+            { index: 0, length: text.readPlaintext().length },
+            { fontSize: Math.round(detail.fontSize * nextScale * 10) / 10 },
+          );
+
+          resized = true;
+        }
+      });
+
+      if (!checked) unresolved.add(pageIndex);
+
+      if (nextDetails.length > 0) pending.set(pageIndex, nextDetails);
+      else pending.delete(pageIndex);
+    }
+
+    if (!resized) break;
+
+    await sync();
+  }
+
+  return [...unresolved].sort((a, b) => a - b);
+}
+
 type CoverPart =
   | "background"
   | "strip"
@@ -2240,6 +2373,10 @@ export const App = () => {
 
       const lockedPages: number[] = [];
 
+      const placed: PlacedDetail[] = [];
+
+      let overflowPages: number[] = [];
+
       let scannedPages = 0;
 
       let totalPages = 0;
@@ -2267,7 +2404,9 @@ export const App = () => {
               return;
             }
 
-            for (const element of data.elements.toArray()) {
+            for (const [elementIndex, element] of data.elements
+              .toArray()
+              .entries()) {
               if (element.type !== "text" || element.locked || !element.text)
                 continue;
 
@@ -2281,6 +2420,18 @@ export const App = () => {
               );
 
               if (!match || current === match.replacement.trim()) continue;
+
+              placed.push({
+                key: match.key,
+                pageIndex: index,
+                elementIndex,
+                text: match.replacement.trim(),
+                height: element.height,
+                fontSize: element.text
+                  .readTextRegions()
+                  .find((region) => region.formatting?.fontSize)?.formatting
+                  ?.fontSize,
+              });
 
               element.text.replaceText(
                 { index: 0, length: current.length },
@@ -2312,8 +2463,35 @@ export const App = () => {
           }
         }
 
-        if (Object.values(changed).some((count) => count > 0)) {
-          await session.sync();
+        if (placed.length === 0) return;
+
+        await session.sync();
+
+        showDetailsNotice(
+          "progress",
+          intl.formatMessage({
+            defaultMessage: "Checking that the text fits…",
+            description:
+              'Progress text below the "Apply details to all pages" button while the app makes long student names smaller. Max. number of characters: 60',
+          }),
+        );
+
+        try {
+          overflowPages = await fitDetails(
+            placed,
+            async (pageIndex, callback) => {
+              const ref = refs[pageIndex];
+              if (!ref) return;
+
+              await session.helpers.openPage(ref, async ({ page }) =>
+                callback(page as unknown as PageData),
+              );
+            },
+            () => session.sync(),
+          );
+        } catch {
+          // The details are already saved, so ask the user to check the text.
+          overflowPages = [...touchedPages].map((page) => page - 1);
         }
       });
 
@@ -2350,6 +2528,24 @@ export const App = () => {
                 'Warning below the "Apply details to all pages" button when some details were not added to the design. {fields} is a list of field names, such as First names and Grade. Max. number of characters: 140',
             },
             { fields: intl.formatList(missing) },
+          ),
+        );
+
+      const firstOverflowPage = overflowPages[0];
+
+      if (firstOverflowPage !== undefined)
+        problems.push(
+          intl.formatMessage(
+            {
+              defaultMessage:
+                "The text may not fit on {pageCount, plural, one {# page} other {# pages}}. Check page {firstPage} first and make the text smaller.",
+              description:
+                'Warning below the "Apply details to all pages" button when a student name is too long for its text box. {pageCount} is the number of pages to check, and {firstPage} is the first page number. Max. number of characters: 140',
+            },
+            {
+              pageCount: overflowPages.length,
+              firstPage: firstOverflowPage + 1,
+            },
           ),
         );
 
