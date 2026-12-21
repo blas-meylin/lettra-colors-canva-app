@@ -1914,6 +1914,18 @@ export const App = () => {
   const showDetailsNotice = (tone: NoticeTone, text: string) =>
     setDetailsNotice({ tone, text });
 
+  // Se activa al enviar los tres campos vacíos; basta con llenar uno.
+  const [detailsMissing, setDetailsMissing] = useState(false);
+
+  const updateDetail = (setValue: (value: string) => void, value: string) => {
+    setValue(value);
+
+    if (detailsMissing && value.trim()) {
+      setDetailsMissing(false);
+      setDetailsNotice(null);
+    }
+  };
+
   const [busy, setBusy] = useState(false);
 
   const running = useRef(false);
@@ -2493,6 +2505,8 @@ export const App = () => {
     ].filter((item) => item.replacement.trim().length > 0);
 
     if (wanted.length === 0) {
+      setDetailsMissing(true);
+
       showDetailsNotice(
         "critical",
         intl.formatMessage({
@@ -2785,7 +2799,13 @@ export const App = () => {
               description: "Label for the student's first names.",
             })}
             value={newNames}
-            control={(props) => <TextInput {...props} onChange={setNewNames} />}
+            error={detailsMissing}
+            control={(props) => (
+              <TextInput
+                {...props}
+                onChange={(value) => updateDetail(setNewNames, value)}
+              />
+            )}
           />
           <FormField
             label={intl.formatMessage({
@@ -2793,8 +2813,12 @@ export const App = () => {
               description: "Label for the student's last names.",
             })}
             value={newSurnames}
+            error={detailsMissing}
             control={(props) => (
-              <TextInput {...props} onChange={setNewSurnames} />
+              <TextInput
+                {...props}
+                onChange={(value) => updateDetail(setNewSurnames, value)}
+              />
             )}
           />
           <FormField
@@ -2803,10 +2827,11 @@ export const App = () => {
               description: "Label for the student's grade and class.",
             })}
             value={newGrade}
+            error={detailsMissing}
             control={(props) => (
               <TextInput
                 {...props}
-                onChange={setNewGrade}
+                onChange={(value) => updateDetail(setNewGrade, value)}
                 placeholder={intl.formatMessage({
                   defaultMessage: "e.g. Grade 3, Class A",
                   description:
