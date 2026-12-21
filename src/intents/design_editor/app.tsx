@@ -5,6 +5,7 @@
 // Recursos faltantes: detección y recuperación automática, sin controles de diagnóstico.
 
 import {
+  Alert,
   Box,
   Button,
   FormField,
@@ -1869,6 +1870,21 @@ function recolorBackNames(
   return changed;
 }
 
+type NoticeTone = "progress" | "positive" | "warn" | "critical";
+
+type Notice = { tone: NoticeTone; text: string };
+
+// El avance es texto normal; los resultados y errores usan el Alert de Canva.
+const NoticeMessage = ({ notice }: { notice: Notice | null }) => {
+  if (!notice) return null;
+
+  return notice.tone === "progress" ? (
+    <Text size="small">{notice.text}</Text>
+  ) : (
+    <Alert tone={notice.tone}>{notice.text}</Alert>
+  );
+};
+
 export const App = () => {
   const intl = useLettraIntl();
   const PALETTES: Palette[] = PALETTE_DEFINITIONS.map((item) => ({
@@ -1889,7 +1905,14 @@ export const App = () => {
 
   const [newGrade, setNewGrade] = useState("");
 
-  const [message, setMessage] = useState("");
+  // Cada sección muestra su propio resultado junto a su botón.
+  const [paletteNotice, setPaletteNotice] = useState<Notice | null>(null);
+  const [detailsNotice, setDetailsNotice] = useState<Notice | null>(null);
+
+  const showPaletteNotice = (tone: NoticeTone, text: string) =>
+    setPaletteNotice({ tone, text });
+  const showDetailsNotice = (tone: NoticeTone, text: string) =>
+    setDetailsNotice({ tone, text });
 
   const [busy, setBusy] = useState(false);
 
@@ -1921,7 +1944,8 @@ export const App = () => {
     });
 
     try {
-      setMessage(
+      showPaletteNotice(
+        "progress",
         intl.formatMessage({
           defaultMessage: "Finding the current page and its matching cover...",
           description:
@@ -2034,7 +2058,8 @@ export const App = () => {
           "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
       });
 
-      setMessage(
+      showPaletteNotice(
+        "progress",
         intl.formatMessage(
           {
             defaultMessage: "Preparing {v0} for pages {v1} and {v2}...",
@@ -2069,6 +2094,9 @@ export const App = () => {
 
       let lomoTexts = 0;
 
+      // Avisos que solo informan: no indican que algo haya fallado.
+      let infoNotices = 0;
+
       const warnings: string[] = [];
 
       fase = intl.formatMessage({
@@ -2077,7 +2105,8 @@ export const App = () => {
           "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
       });
 
-      setMessage(
+      showPaletteNotice(
+        "progress",
         intl.formatMessage(
           {
             defaultMessage: "Applying {v0} to both pages...",
@@ -2146,7 +2175,8 @@ export const App = () => {
                   match?.oldRef ?? null,
                 );
                 backgrounds++;
-                if (removed > 0)
+                if (removed > 0) {
+                  infoNotices++;
                   warnings.push(
                     intl.formatMessage(
                       {
@@ -2158,6 +2188,7 @@ export const App = () => {
                       { v0: index + 1, v1: removed },
                     ),
                   );
+                }
               } catch (error) {
                 warnings.push(
                   intl.formatMessage(
@@ -2323,7 +2354,8 @@ export const App = () => {
               "Status or error message in Lettra Colors. Preserve Spanish template placeholders NOMBRES, APELLIDOS, GRADO, and 3\u00b0 A.",
           });
 
-          setMessage(
+          showPaletteNotice(
+            "progress",
             intl.formatMessage(
               {
                 defaultMessage:
@@ -2346,7 +2378,17 @@ export const App = () => {
         }
       });
 
-      setMessage(
+      const appliedChanges =
+        images + strips + backgrounds + backNamesColored + lomos + lomoTexts;
+      const tone: NoticeTone =
+        appliedChanges === 0
+          ? "critical"
+          : warnings.length > infoNotices
+            ? "warn"
+            : "positive";
+
+      showPaletteNotice(
+        tone,
         intl.formatMessage(
           {
             defaultMessage:
@@ -2378,7 +2420,8 @@ export const App = () => {
       );
     } catch (error) {
       if (isRateLimit(error)) {
-        setMessage(
+        showPaletteNotice(
+          "critical",
           intl.formatMessage({
             defaultMessage:
               "Canva temporarily limited requests. Wait a moment and try again.",
@@ -2387,7 +2430,8 @@ export const App = () => {
           }),
         );
       } else {
-        setMessage(
+        showPaletteNotice(
+          "critical",
           intl.formatMessage(
             {
               defaultMessage: "Error while {v0}: {v1}",
@@ -2449,7 +2493,8 @@ export const App = () => {
     ].filter((item) => item.replacement.trim().length > 0);
 
     if (wanted.length === 0) {
-      setMessage(
+      showDetailsNotice(
+        "critical",
         intl.formatMessage({
           defaultMessage:
             "Enter at least one field: first names, last names, or grade.",
@@ -2466,7 +2511,8 @@ export const App = () => {
     setBusy(true);
 
     try {
-      setMessage(
+      showDetailsNotice(
+        "progress",
         intl.formatMessage({
           defaultMessage: "Looking for matching text on all pages...",
           description:
@@ -2550,7 +2596,8 @@ export const App = () => {
           scannedPages++;
 
           if (scannedPages % 10 === 0) {
-            setMessage(
+            showDetailsNotice(
+              "progress",
               intl.formatMessage(
                 {
                   defaultMessage: "Checked {v0} of {v1} pages...",
@@ -2574,7 +2621,8 @@ export const App = () => {
       );
 
       if (total === 0) {
-        setMessage(
+        showDetailsNotice(
+          "critical",
           intl.formatMessage(
             {
               defaultMessage:
@@ -2607,7 +2655,11 @@ export const App = () => {
 
         .map((item) => item.label);
 
-      setMessage(
+      const tone: NoticeTone =
+        missing.length > 0 || warnings.length > 0 ? "warn" : "positive";
+
+      showDetailsNotice(
+        tone,
         intl.formatMessage(
           {
             defaultMessage:
@@ -2647,7 +2699,8 @@ export const App = () => {
         ),
       );
     } catch (error) {
-      setMessage(
+      showDetailsNotice(
+        "critical",
         intl.formatMessage(
           {
             defaultMessage: "Could not personalize the design: {v0}",
@@ -2716,6 +2769,7 @@ export const App = () => {
                 "Button that recolors the cover, back cover, and matching spine.",
             })}
           </Button>
+          <NoticeMessage notice={paletteNotice} />
         </Rows>
 
         <Rows spacing="1u">
@@ -2780,9 +2834,8 @@ export const App = () => {
                 "Button that applies the entered details across the current design.",
             })}
           </Button>
+          <NoticeMessage notice={detailsNotice} />
         </Rows>
-
-        {message && <Text>{message}</Text>}
       </Rows>
     </Box>
   );
