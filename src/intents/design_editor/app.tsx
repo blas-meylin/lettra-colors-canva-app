@@ -5,6 +5,7 @@
 // Recursos faltantes: detección y recuperación automática, sin controles de diagnóstico.
 
 import {
+  Box,
   Button,
   FormField,
   Rows,
@@ -2664,121 +2665,125 @@ export const App = () => {
   };
 
   return (
-    <Rows spacing="3u">
-      <Rows spacing="1u">
-        <Title size="small">
-          {intl.formatMessage({
-            defaultMessage: "Cover colors",
-            description: "Heading for the cover palette section.",
-          })}
-        </Title>
-        <Text size="small">
-          {intl.formatMessage({
-            defaultMessage: "Open a Lettra cover or back cover.",
-            description:
-              "Instruction for choosing a page in the Canva design before applying a palette.",
-          })}
-        </Text>
-        <FormField
-          label={intl.formatMessage({
-            defaultMessage: "Palette",
-            description: "Label for the cover color palette dropdown.",
-          })}
-          value={selected}
-          control={(props) => (
-            <Select
-              {...props}
-              searchable={{
-                inputPlaceholder: intl.formatMessage({
-                  defaultMessage: "Search by color name",
+    <Box paddingEnd="2u" paddingBottom="2u">
+      <Rows spacing="3u">
+        <Rows spacing="1u">
+          <Title size="small">
+            {intl.formatMessage({
+              defaultMessage: "Cover colors",
+              description: "Heading for the cover palette section.",
+            })}
+          </Title>
+          <Text size="small">
+            {intl.formatMessage({
+              defaultMessage: "Open a Lettra cover or back cover.",
+              description:
+                "Instruction for choosing a page in the Canva design before applying a palette.",
+            })}
+          </Text>
+          <FormField
+            label={intl.formatMessage({
+              defaultMessage: "Palette",
+              description: "Label for the cover color palette dropdown.",
+            })}
+            value={selected}
+            control={(props) => (
+              <Select
+                {...props}
+                searchable={{
+                  inputPlaceholder: intl.formatMessage({
+                    defaultMessage: "Search by color name",
+                    description:
+                      "Placeholder for searching the existing cover palettes.",
+                  }),
+                }}
+                options={[...PALETTES]
+                  .sort((a, b) => a.label.localeCompare(b.label, intl.locale))
+                  .map((item) => ({ label: item.label, value: item.value }))}
+                onChange={setSelected}
+              />
+            )}
+          />
+          <Button
+            variant="primary"
+            onClick={() => void apply()}
+            disabled={busy}
+            stretch
+          >
+            {intl.formatMessage({
+              defaultMessage: "Apply cover palette",
+              description:
+                "Button that recolors the cover, back cover, and matching spine.",
+            })}
+          </Button>
+        </Rows>
+
+        <Rows spacing="1u">
+          <Title size="small">
+            {intl.formatMessage({
+              defaultMessage: "Student details",
+              description: "Heading for the student details section.",
+            })}
+          </Title>
+          <FormField
+            label={intl.formatMessage({
+              defaultMessage: "First names",
+              description: "Label for the student's first names.",
+            })}
+            value={newNames}
+            control={(props) => <TextInput {...props} onChange={setNewNames} />}
+          />
+          <FormField
+            label={intl.formatMessage({
+              defaultMessage: "Last names",
+              description: "Label for the student's last names.",
+            })}
+            value={newSurnames}
+            control={(props) => (
+              <TextInput {...props} onChange={setNewSurnames} />
+            )}
+          />
+          <FormField
+            label={intl.formatMessage({
+              defaultMessage: "Grade",
+              description: "Label for the student's grade and class.",
+            })}
+            value={newGrade}
+            control={(props) => (
+              <TextInput
+                {...props}
+                onChange={setNewGrade}
+                placeholder={intl.formatMessage({
+                  defaultMessage: "e.g. Grade 3, Class A",
                   description:
-                    "Placeholder for searching the existing cover palettes.",
-                }),
-              }}
-              options={[...PALETTES]
-                .sort((a, b) => a.label.localeCompare(b.label, intl.locale))
-                .map((item) => ({ label: item.label, value: item.value }))}
-              onChange={setSelected}
-            />
-          )}
-        />
-        <Button
-          variant="primary"
-          onClick={() => void apply()}
-          disabled={busy}
-          stretch
-        >
-          {intl.formatMessage({
-            defaultMessage: "Apply cover palette",
-            description:
-              "Button that recolors the cover, back cover, and matching spine.",
-          })}
-        </Button>
-      </Rows>
+                    "Example of a grade and class in an empty input.",
+                })}
+              />
+            )}
+          />
+          <Text size="small">
+            {intl.formatMessage({
+              defaultMessage:
+                "Leave any fields you do not want to change blank.",
+              description: "Hint for the optional student details fields.",
+            })}
+          </Text>
+          <Button
+            variant="secondary"
+            onClick={() => void applyTexts()}
+            disabled={busy}
+            stretch
+          >
+            {intl.formatMessage({
+              defaultMessage: "Apply details to all pages",
+              description:
+                "Button that applies the entered details across the current design.",
+            })}
+          </Button>
+        </Rows>
 
-      <Rows spacing="1u">
-        <Title size="small">
-          {intl.formatMessage({
-            defaultMessage: "Student details",
-            description: "Heading for the student details section.",
-          })}
-        </Title>
-        <FormField
-          label={intl.formatMessage({
-            defaultMessage: "First names",
-            description: "Label for the student's first names.",
-          })}
-          value={newNames}
-          control={(props) => <TextInput {...props} onChange={setNewNames} />}
-        />
-        <FormField
-          label={intl.formatMessage({
-            defaultMessage: "Last names",
-            description: "Label for the student's last names.",
-          })}
-          value={newSurnames}
-          control={(props) => (
-            <TextInput {...props} onChange={setNewSurnames} />
-          )}
-        />
-        <FormField
-          label={intl.formatMessage({
-            defaultMessage: "Grade",
-            description: "Label for the student's grade and class.",
-          })}
-          value={newGrade}
-          control={(props) => (
-            <TextInput
-              {...props}
-              onChange={setNewGrade}
-              placeholder={intl.formatMessage({
-                defaultMessage: "e.g. Grade 3, Class A",
-                description: "Example of a grade and class in an empty input.",
-              })}
-            />
-          )}
-        />
-        <Text size="small">
-          {intl.formatMessage({
-            defaultMessage: "Leave any fields you do not want to change blank.",
-            description: "Hint for the optional student details fields.",
-          })}
-        </Text>
-        <Button
-          variant="secondary"
-          onClick={() => void applyTexts()}
-          disabled={busy}
-          stretch
-        >
-          {intl.formatMessage({
-            defaultMessage: "Apply details to all pages",
-            description:
-              "Button that applies the entered details across the current design.",
-          })}
-        </Button>
+        {message && <Text>{message}</Text>}
       </Rows>
-
-      {message && <Text>{message}</Text>}
-    </Rows>
+    </Box>
   );
 };
