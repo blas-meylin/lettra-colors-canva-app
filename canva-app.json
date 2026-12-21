@@ -4,10 +4,6 @@
   "runtime": {
     "permissions": [
       {
-        "name": "canva:brandkit:read",
-        "type": "mandatory"
-      },
-      {
         "name": "canva:asset:private:read",
         "type": "mandatory"
       },
